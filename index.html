@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#00ff9d">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="TROLL.EXE — one click. zero mercy.">
+  <title>TROLL.EXE // sys.awaiting_input</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-state="idle">
+  <canvas id="matrix" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <main id="gate" class="gate" aria-label="Troll gate">
+    <section class="terminal">
+      <header class="terminal-bar">
+        <span class="led red" aria-hidden="true"></span>
+        <span class="led amber" aria-hidden="true"></span>
+        <span class="led green" aria-hidden="true"></span>
+        <span class="term-path">C:\Users\you\Desktop\troll.exe</span>
+        <span class="term-meta">PID 6767</span>
+      </header>
+      <div class="terminal-body">
+        <pre id="bootLog" class="boot-log" aria-hidden="true"></pre>
+        <h1 class="glitch-title" data-text="TROLL.EXE">TROLL.EXE</h1>
+        <p class="subtitle">ONE CLICK. ZERO MERCY.</p>
+        <button id="armBtn" class="arm-btn" type="button">[ ENTER THE VOID ]</button>
+        <p class="micro" id="gateHint">click anywhere. regret immediately. <span class="sound-pill">🔊 SOUND ON</span></p>
+        <footer class="term-footer" aria-hidden="true">
+          <span>uid: <b>0x6767</b></span>
+          <span>mode: <b id="modeLabel">standby</b></span>
+          <span>troll: <b>100%</b></span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <section id="chaos" class="chaos" hidden aria-live="off">
+    <div id="megaTroll" class="mega-troll" aria-hidden="true">😈</div>
+
+    <header class="chaos-hud" aria-hidden="true">
+      <span class="hud-chip level">TROLL LEVEL: <b>MAX</b></span>
+      <span class="hud-chip">TABS: <b id="hudTabs">0</b></span>
+      <span class="hud-chip">WINDOWS: <b id="hudWindows">0</b></span>
+      <span class="hud-chip">AUDIO: <b id="hudAudio">ON</b></span>
+      <span class="hud-chip danger blink">NO ESCAPE</span>
+    </header>
+
+    <div id="tabStrip" class="tab-strip" aria-hidden="true"></div>
+
+    <div class="fake-progress" aria-hidden="true"><div id="progressBar"></div></div>
+    <div class="progress-label" id="progressLabel" aria-hidden="true">TROLLING... DON'T PANIC</div>
+
+    <div id="windowLayer" class="window-layer"></div>
+    <div id="toastLayer" class="toast-layer" aria-hidden="true"></div>
+    <div id="flash" class="flash" aria-hidden="true"></div>
+    <div id="chaosTip" class="chaos-tip">click / move / breathe → more troll</div>
+  </section>
+
+  <noscript>
+    <div style="position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#020403;color:#00ff9d;font-family:monospace;text-align:center;padding:24px;">
+      TROLL.EXE needs JavaScript. turn it on and try again. 😈
+    </div>
+  </noscript>
+
+  <script src="./chaos-core.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

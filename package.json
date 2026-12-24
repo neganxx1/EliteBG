@@ -1,0 +1,13 @@
+{
+  "name": "troll-exe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TROLL.EXE — browser prank site: fullscreen, pointer lock, loud procedural WebAudio, fake tabs, in-page troll windows, popup swarm, offline PWA + persistent armed mode.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs --open",
+    "serve": "node server.mjs",
+    "icons": "node tools/gen-icons.mjs",
+    "test": "node --test tests/core.test.mjs tests/server.test.mjs"
+  }
+}

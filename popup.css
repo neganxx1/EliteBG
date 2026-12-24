@@ -1,0 +1,314 @@
+/* popup.css — the tab that refuses to behave */
+:root {
+  --neon: #00ff9d;
+  --cyan: #00f0ff;
+  --magenta: #ff2bd6;
+  --amber: #ffcf4a;
+  --danger: #ff3355;
+  --ink: #eafff4;
+  --mono: "Cascadia Code", "Fira Code", Consolas, "Courier New", ui-monospace, monospace;
+  --display: Impact, Haettenschweiler, "Arial Narrow Bold", "Arial Black", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #030106;
+  color: var(--ink);
+  font-family: var(--mono);
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+* { cursor: none !important; }
+
+#popCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+}
+
+.p-scan {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    rgba(0, 0, 0, 0.28) 3px,
+    rgba(0, 0, 0, 0.28) 4px
+  );
+  mix-blend-mode: multiply;
+}
+.p-scan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 48%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+.p-hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 8px 10px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.85), transparent);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.p-chip {
+  padding: 4px 8px;
+  border: 1px solid rgba(0, 255, 157, 0.5);
+  background: rgba(0, 255, 157, 0.08);
+  color: rgba(234, 255, 244, 0.85);
+}
+.p-chip b { color: var(--neon); }
+.p-chip.danger {
+  margin-left: auto;
+  border-color: var(--danger);
+  background: rgba(255, 51, 85, 0.2);
+  color: #ff8092;
+  font-weight: 800;
+}
+
+.blink { animation: pBlink 0.85s infinite steps(1, end); }
+@keyframes pBlink {
+  0%, 65%, 100% { opacity: 1; }
+  66%, 85% { opacity: 0.3; }
+}
+
+.p-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2.4vh, 22px);
+  padding: 54px 16px 76px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.p-glitch {
+  position: relative;
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(3.4rem, 16vw, 8.5rem);
+  line-height: 0.86;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  text-transform: uppercase;
+  text-shadow:
+    0 0 16px rgba(255, 43, 214, 0.85),
+    0 0 60px rgba(255, 43, 214, 0.5),
+    5px 5px 0 rgba(0, 0, 0, 0.85);
+  animation: pTitleJitter 3.4s infinite steps(1, end);
+  pointer-events: none;
+}
+.p-glitch::before,
+.p-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.p-glitch::before {
+  color: var(--cyan);
+  animation: pGlitchTop 2.4s infinite steps(2, end);
+}
+.p-glitch::after {
+  color: var(--neon);
+  animation: pGlitchBottom 2.9s infinite steps(2, end);
+}
+
+@keyframes pTitleJitter {
+  0%, 91%, 100% { transform: translate(0, 0) skew(0deg); }
+  92% { transform: translate(-3px, 2px) skew(-2deg); }
+  94% { transform: translate(3px, -2px) skew(2deg); }
+  96% { transform: translate(-1px, 0) skew(0deg); }
+}
+@keyframes pGlitchTop {
+  0%, 86%, 100% { transform: translate(0, 0); clip-path: inset(0 0 56% 0); opacity: 0.55; }
+  87% { transform: translate(7px, -2px); clip-path: inset(0 0 48% 0); opacity: 0.95; }
+  90% { transform: translate(-8px, 1px); clip-path: inset(9% 0 58% 0); opacity: 0.95; }
+  93% { transform: translate(4px, 0); clip-path: inset(0 0 56% 0); }
+}
+@keyframes pGlitchBottom {
+  0%, 82%, 100% { transform: translate(0, 0); clip-path: inset(56% 0 0 0); opacity: 0.55; }
+  83% { transform: translate(-7px, 2px); clip-path: inset(52% 0 0 0); opacity: 0.95; }
+  86% { transform: translate(8px, -1px); clip-path: inset(64% 0 0 0); opacity: 0.95; }
+  89% { transform: translate(-3px, 0); clip-path: inset(56% 0 0 0); }
+}
+
+.p-sub {
+  margin: 0;
+  padding: 6px 14px;
+  font-size: clamp(0.68rem, 2.4vw, 0.95rem);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: rgba(0, 0, 0, 0.62);
+  border: 1px solid rgba(0, 255, 157, 0.45);
+  text-shadow: 0 0 10px rgba(0, 255, 157, 0.7);
+  transform: rotate(-1.4deg);
+}
+
+.p-btn {
+  pointer-events: auto;
+  margin-top: 4px;
+  padding: clamp(11px, 2vw, 16px) clamp(18px, 4.4vw, 36px);
+  font-family: var(--mono);
+  font-size: clamp(0.78rem, 2.3vw, 1.02rem);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #04100a;
+  background: linear-gradient(180deg, #7dffce, var(--neon));
+  border: 2px solid #04100a;
+  outline: 1px solid var(--neon);
+  border-radius: 2px;
+  box-shadow:
+    0 0 30px rgba(0, 255, 157, 0.6),
+    5px 5px 0 rgba(0, 0, 0, 0.75);
+  animation: pBtnPulse 1.15s ease-in-out infinite alternate;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.p-btn:hover {
+  background: var(--magenta);
+  color: #fff;
+  transform: rotate(2deg) scale(1.07);
+}
+.p-btn:active { transform: scale(0.94); }
+@keyframes pBtnPulse {
+  0% { box-shadow: 0 0 16px rgba(0, 255, 157, 0.45), 5px 5px 0 rgba(0, 0, 0, 0.75); transform: rotate(-1.2deg) scale(1); }
+  100% { box-shadow: 0 0 42px rgba(0, 255, 157, 0.85), 5px 5px 0 rgba(0, 0, 0, 0.75); transform: rotate(1.2deg) scale(1.04); }
+}
+
+.p-hint {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(234, 255, 244, 0.62);
+  background: rgba(0, 0, 0, 0.5);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.p-foot {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.78);
+  border-top: 1px solid rgba(255, 43, 214, 0.4);
+}
+.p-marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  height: 26px;
+  display: flex;
+  align-items: center;
+}
+.p-marquee-track {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--amber);
+  text-shadow: 0 0 10px rgba(255, 207, 74, 0.6);
+  animation: pMarquee 9s linear infinite;
+  will-change: transform;
+}
+@keyframes pMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.p-fakebar {
+  height: 5px;
+  background: rgba(234, 255, 244, 0.12);
+  overflow: hidden;
+}
+.p-fakebar span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--magenta), var(--cyan), var(--neon));
+  box-shadow: 0 0 12px var(--magenta);
+  transition: width 0.2s linear;
+}
+
+.p-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(135deg, rgba(255, 43, 214, 0.6), rgba(0, 240, 255, 0.4), rgba(0, 255, 157, 0.6));
+  mix-blend-mode: screen;
+}
+.p-flash.fire { animation: pFlash 0.28s ease-out both; }
+@keyframes pFlash {
+  0% { opacity: 0.8; }
+  100% { opacity: 0; }
+}
+
+.p-toast {
+  position: fixed;
+  top: 46px;
+  left: 50%;
+  z-index: 35;
+  transform: translateX(-50%) rotate(-2deg);
+  padding: 7px 14px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #04100a;
+  background: var(--amber);
+  box-shadow: 0 0 22px rgba(255, 207, 74, 0.55), 4px 4px 0 rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  white-space: nowrap;
+  max-width: 92vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.p-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) rotate(-2deg) scale(1.04);
+}
+
+@media (max-width: 480px) {
+  .p-stage { padding-bottom: 66px; gap: 10px; }
+  .p-glitch { font-size: clamp(2.8rem, 19vw, 5rem); }
+  .p-hud { font-size: 9px; gap: 5px; padding: 6px; }
+  .p-chip { padding: 3px 6px; }
+  .p-btn { letter-spacing: 0.06em; }
+}
