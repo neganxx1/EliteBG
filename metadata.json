@@ -1,7 +1,0 @@
-{
-  "name": "Bite & Sizzle - Premium Snack Restaurant",
-  "description": "A high-end restaurant landing page for a snack bar specializing in tacos, burgers, and pizza, featuring a Gemini-powered personal food assistant.",
-  "requestFramePermissions": [
-    "geolocation"
-  ]
-}
